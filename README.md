@@ -31,7 +31,8 @@ Sơ đồ tổng quan: mở [`diagrams/index.html`](diagrams/index.html) (xem m�
 
 ## Bắt đầu nhanh
 
-Điều kiện: **Docker Desktop đang chạy** bên Windows và đã bật WSL integration cho distro này.
+Điều kiện: **Docker Engine cài ngay trong WSL** (systemd service `docker`, user thuộc nhóm `docker`). Không dùng Docker
+Desktop.
 
 ```bash
 ./stack.sh up
@@ -120,7 +121,7 @@ Mặc định hệ thống được **tắt** để tiết kiệm tài nguyên.
 mới) → container (worker làm nốt trang đang xử lý) → GPU server.
 
 Dữ liệu được **giữ nguyên** khi tắt: Postgres, ValKey, Prometheus, Grafana và ảnh trang trong `backend/data/storage`.
-Muốn giải phóng thêm RAM thì sau `./stack.sh down`, thoát hẳn Docker Desktop.
+Muốn giải phóng thêm RAM thì sau `./stack.sh down`, chạy `wsl --shutdown` bên Windows (tắt mọi distro WSL).
 
 Cảnh báo của Prometheus chỉ hiện trong `status`. Hệ thống chưa có Alertmanager nên không gửi cảnh báo đi đâu.
 
@@ -279,5 +280,5 @@ nhánh (`git checkout main` hoặc nhánh đang làm), nếu không commit sẽ 
   `./stack.sh status`. Worker cập nhật danh sách model 30 giây một lần.
 - **Không thấy màn Upload hay Hàng đợi**: đây là hành vi đúng khi `REVIEW_ONLY=true`. Có thể kiểm tra bằng
   `curl -s http://127.0.0.1:8000/capabilities`.
-- **WSL báo không tìm thấy `docker`**: bật WSL integration cho distro này trong Docker Desktop (Settings → Resources →
-  WSL integration).
+- **Không kết nối được Docker**: kiểm tra `systemctl status docker`, bật bằng `sudo systemctl start docker`. Nếu báo
+  `permission denied` thì user chưa ở nhóm `docker`: `sudo usermod -aG docker $USER` rồi mở lại phiên WSL.

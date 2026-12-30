@@ -64,7 +64,7 @@ frontend_pgid() {   # the dev server's process group, from our file or from whoe
 up() {
   local soup=1
   [[ "${1:-}" == "--no-soup" ]] && soup=0
-  docker info >/dev/null 2>&1 || { echo "Docker is not running: start Docker Desktop first." >&2; exit 1; }
+  docker info >/dev/null 2>&1 || { echo "Docker is not reachable: run 'sudo systemctl start docker' (and check that 'id' lists the docker group)." >&2; exit 1; }
   mkdir -p "$RUN"
 
   echo "== containers"
